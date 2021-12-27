@@ -18,6 +18,7 @@ You can define these 7 functions:
 
 * <a href="#callback-init">`init`</a>: called on initialization.
 * <a href="#callback-lookup_host">`lookup_host`</a>: called for DNS requests.
+* <a href="#callback-write_to_warc">`write_to_warc`</a>: whether to write a WARC response record.
 * <a href="#callback-download_child_p">`download_child_p`</a>: accept/reject URLs.
 * <a href="#callback-httploop_result">`httploop_result`</a>: retry or continue on error.
 * <a href="#callback-get_urls">`get_urls`</a>: custom URL extraction.
@@ -56,6 +57,22 @@ Return a string containing the resolved IP address, a new hostname string, or `n
 
 ### Parameters
 * `host` is the hostname to be resolved
+
+
+<a name="callback-write_to_warc" href="#callback-write_to_warc">`write_to_warc`</a>
+----------------------------------
+Called before writing WARC response records for individual HTTP/S requests. Determines whether to skip writing the record.
+
+```lua
+wget.callbacks.write_to_warc = function(url, http_stat)
+```
+
+### Return value
+Return `true` to write the record, `false` to not write it.
+
+### Parameters
+* `url` is an `url` structure, as is also used in <a href="#callback-httploop_result">`httploop_result`</a>.
+* `http_stat` is an `http_stat` structure, as is also used in `httploop_result`.
 
 
 <a name="callback-download_child_p" href="#callback-download_child_p">`download_child_p`</a>
