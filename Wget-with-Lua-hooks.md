@@ -249,6 +249,9 @@ Return a table of URLs that should be added to the download queue. The table is 
 * `"link_expect_html"`: `1` if the result should be parsed as an HTML file.
 * `"link_expect_css"`: `1` if the result should be parsed as a CSS file.
 * `"post_data"`: a parameter string of `application/x-www-form-urlencoded` data to be posted in a POST request.
+* `"body_data"`: the request body. Unlike `"post_data"`, this does not set the method.
+* `"method"`: the HTTP method.
+* `"headers"`: a table specifying custom headers to insert, mapping from header names to header values.
 
 Example:
 
